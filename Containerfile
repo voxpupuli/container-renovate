@@ -16,11 +16,8 @@ RUN apk add --no-cache --update \
 
 RUN export RENOVATE_VERSION=$(wget -qO - https://api.github.com/repos/renovatebot/renovate/releases/latest | jq -r .tag_name) \
     && wget -qO - https://github.com/renovatebot/renovate/archive/refs/tags/${RENOVATE_VERSION}.tar.gz | tar xzf - \
-    # feat(manager/puppet): support metadata.json dependencies (see https://github.com/renovatebot/renovate/pull/38055)
-    && wget -q https://patch-diff.githubusercontent.com/raw/renovatebot/renovate/pull/38055.patch \
     && mv renovate-${RENOVATE_VERSION} renovate \
     && cd renovate \
-    && patch -p1  < ../38055.patch \
     && npx pnpm install \
     && npx pnpm version ${RENOVATE_VERSION}-voxpupuli \
     && npx pnpm build \
